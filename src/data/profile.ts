@@ -139,7 +139,7 @@ export const skills: { group: string; items: string[] }[] = [
   { group: 'Languages', items: ['Ruby', 'JavaScript'] },
   { group: 'Frameworks', items: ['Ruby on Rails', 'ReactJS'] },
   { group: 'Databases', items: ['PostgreSQL', 'MySQL', 'Redis'] },
-  { group: 'Background & Testing', items: ['Sidekiq', 'RSpec', 'Minitest'] },
+  { group: 'Background & Testing', items: ['Sidekiq', 'Delayed Job', 'RSpec', 'Minitest'] },
   { group: 'UI / UX', items: ['HTML5', 'CSS', 'jQuery', 'Bootstrap', 'Material UI', 'AG Grid', 'DevExtreme Data Grid'] },
   { group: 'Cloud & DevOps', items: ['AWS', 'Docker'] },
   { group: 'Tools', items: ['Git', 'GitHub', 'GitLab', 'Bitbucket', 'JIRA'] },

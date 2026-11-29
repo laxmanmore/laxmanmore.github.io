@@ -4,6 +4,8 @@ Personal website of Laxman More, built with React 19, Vite, Tailwind CSS v4 and 
 
 ## Run locally
 
+Requires Node 26.13.1 (see `.nvmrc`; with nvm just run `nvm use`).
+
 ```bash
 npm install
 npm run dev        # http://localhost:5173 with hot reload
