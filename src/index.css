@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant light (&:where(.light, .light *));
+
+/* Theme tokens: dark by default, `.light` on <html> switches them. */
+:root {
+  --bg: #0b0b12;
+  --bg-2: #11111b;
+  --surface: rgb(255 255 255 / 0.035);
+  --surface-strong: rgb(255 255 255 / 0.06);
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --fg: #ecebf3;
+  --muted: #a3a1b5;
+  --faint: #6f6d85;
+  --accent: #ff4d67;
+  --accent-2: #b14bff;
+  --accent-soft: rgb(255 77 103 / 0.12);
+  --grid: rgb(255 255 255 / 0.05);
+  --code-bg: rgb(13 13 22 / 0.8);
+  color-scheme: dark;
+}
+
+.light {
+  --bg: #f7f6f3;
+  --bg-2: #efede8;
+  --surface: rgb(255 255 255 / 0.7);
+  --surface-strong: #ffffff;
+  --line: rgb(20 18 40 / 0.09);
+  --line-strong: rgb(20 18 40 / 0.18);
+  --fg: #16141f;
+  --muted: #55526a;
+  --faint: #8a879c;
+  --accent: #e0244a;
+  --accent-2: #7c3aed;
+  --accent-soft: rgb(224 36 74 / 0.09);
+  --grid: rgb(20 18 40 / 0.06);
+  --code-bg: #15131f;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+@layer components {
+.text-gradient {
+  background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gradient {
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+}
+
+/* Faint dotted grid that fades out towards the edges. */
+.grid-bg {
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(12px);
+}
+
+/* Cursor-following glow on cards (position set from JS). */
+.glow {
+  position: relative;
+  isolation: isolate;
+}
+.glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: -1;
+}
+.glow:hover::before {
+  opacity: 1;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
